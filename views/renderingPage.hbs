@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Details</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(to right, #1f1c2c, #928dab);
+      color: #fff;
+      padding: 40px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .task-details {
+      background-color: rgba(255, 255, 255, 0.1);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+      width: 100%;
+      max-width: 600px;
+      text-align: center;
+    }
+
+    .task-details h1 {
+      margin-bottom: 25px;
+      font-size: 2rem;
+      letter-spacing: 1px;
+    }
+
+    .task-details h2 {
+      margin-bottom: 15px;
+      font-size: 1.3rem;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 10px;
+      border-radius: 10px;
+    }
+
+    .task-details h2 span {
+      color: #00f7ff;
+    }
+
+    .back-button {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 12px 24px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      text-align: center;
+      text-decoration: none;
+      border-radius: 12px;
+      background-color: #00f7ff;
+      color: #000;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .back-button:hover {
+      background-color: #0ff;
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+  <div class="task-details">
+    <h1>The Full Data Of This Task Is:</h1>
+    <h2>ID: <span>{{this.id}}</span></h2>
+    <h2>Name: <span>{{this.Name}}</span></h2>
+    <h2>Description: <span>{{this.Description}}</span></h2>
+    <h2>Deadline: <span>{{this.Deadline}}</span></h2>
+    <a href="/" class="back-button">Back</a>
+  </div>
+</body>
+</html>

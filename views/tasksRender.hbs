@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>All Tasks</title>
+  <style>
+    body {
+      background: linear-gradient(to right, #1f1c2c, #928dab);
+      color: #fff;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      padding: 30px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    table, th, td {
+      border: 1px solid white;
+    }
+    th, td {
+      padding: 10px;
+      text-align: center;
+    }
+    a, button {
+  display: inline-block;
+  padding: 8px 12px;
+  margin: 5px;
+  background: #00f7ff;
+  color: black;
+  border: none;
+  border-radius: 8px;
+  text-decoration: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.2;
+  box-sizing: border-box;
+  vertical-align: middle;
+}
+    form {
+      display: inline;
+    }
+  </style>
+</head>
+<body>
+  <h1>Welcome To The Tasks Page</h1>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Description</th>
+        <th>Deadline</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each ok}}
+      <tr>
+        <td>{{this.id}}</td>
+        <td>{{this.Name}}</td>
+        <td>{{this.Description}}</td>
+        <td>{{this.Deadline}}</td>
+        <td>
+          <a href="/Tasks/{{this._id}}">View</a>
+          <a href="/updateTask?id={{this._id}}&Name={{this.Name}}&Description={{this.Description}}&Deadline={{this.Deadline}}">Update</a>
+          <form action="/Tasks/{{this._id}}?_method=DELETE" method="POST">
+            <button type="submit">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {{/each}}
+    </tbody>
+  </table>
+  <br>
+  <br>
+  <a href="/addTask">Add New Task</a>
+</body>
+</html>
+
